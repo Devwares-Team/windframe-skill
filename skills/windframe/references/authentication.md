@@ -28,7 +28,7 @@ if ([string]::IsNullOrWhiteSpace($env:WINDFRAME_API_KEY)) {
 
 ## First use
 
-Direct the user to sign in at [their Windframe account page](https://app.windframe.dev/account) and create a key through the account's API-key controls. If those controls are absent, direct them to Windframe support.
+Direct the user to sign in at [their Windframe account page](https://app.windframe.dev/account?t=api-keys) and create a key through the account's API-key controls. If those controls are absent, explain the API-key UI deployment may be pending and offer native MCP OAuth where available.
 
 Have the user enter the key locally, never in chat. Do not put key literals in commands, shell history, source files, or generated application code.
 

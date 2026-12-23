@@ -2,7 +2,7 @@
 
 This file defines the selection process only. Do not document specific Windframe styles here, because the style catalog changes over time.
 
-The `GET /ui-styles` endpoint is the source of truth for available UI styles.
+Read live styles and themes from MCP resources or the REST GET /ui-styles and GET /themes endpoints.
 
 Style recommendations must happen during the user session after fetching live options from the API.
 

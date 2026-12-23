@@ -23,7 +23,7 @@ Fix:
 2. Present the available styles and practical color options.
 3. Recommend suitable pairings.
 4. Ask for missing choices only; retain valid user selections for follow-up edits. Never silently replace an unsupported color.
-5. Call `POST /design-context` with the selected values.
+5. Call the design or dedicated conversion endpoint/tool with the selected values.
 
 ---
 
