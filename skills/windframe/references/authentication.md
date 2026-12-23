@@ -46,7 +46,7 @@ export WINDFRAME_API_KEY
 # Launch your agent from this terminal.
 ```
 
-PowerShell 7:
+PowerShell 7.1 or newer:
 
 ```powershell
 $env:WINDFRAME_API_KEY = Read-Host 'Windframe API key' -MaskInput

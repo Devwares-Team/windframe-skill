@@ -17,8 +17,10 @@ can build polished, consistent interfaces in your existing frontend stack.
 npx skills add https://github.com/Devwares-Team/windframe-skill --skill windframe
 ```
 
-Choose your coding agent when prompted. Reload skills or restart the agent if
-needed. The repository includes the [Windframe skill](skills/windframe/SKILL.md),
+Choose your coding agent when prompted. For an explicit project install, add
+`--project --agent codex` or `--project --agent claude-code`; use `--global`
+only if you want the skill available across projects. Reload skills or restart
+the agent if needed. The repository includes the [Windframe skill](skills/windframe/SKILL.md),
 REST/CLI and MCP references, and local context CLI. It does not replace the
 agent's own code generation or modify your existing app automatically.
 
