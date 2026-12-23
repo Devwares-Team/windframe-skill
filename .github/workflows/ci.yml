@@ -1,0 +1,60 @@
+name: Check Windframe Skill
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+    paths:
+      - 'skills/**'
+      - 'test/**'
+      - 'tests/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/ci.yml'
+      - 'README.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate skill manifest and local reference links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          skill = Path("skills/windframe/SKILL.md")
+          source = skill.read_text()
+          assert source.startswith("---\n"), "Missing skill front matter"
+          header = source.split("---", 2)[1]
+          for field in ("name", "description", "version"):
+              assert re.search(rf"^{field}:\s*\S", header, re.M), f"Missing {field}"
+          for path in Path("skills/windframe").rglob("*.md"):
+              for reference in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+                  if not reference.startswith(("http:", "https:", "#", "mailto:")):
+                      target = reference.split("#", 1)[0]
+                      if target:
+                          assert (path.parent / target).exists(), f"{path}: missing {target}"
+          PY
+      - name: Validate and test CLI if present
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          fi
+          if [ -f package.json ]; then
+            npm test --if-present
+          fi
