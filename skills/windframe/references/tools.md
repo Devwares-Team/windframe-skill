@@ -26,7 +26,7 @@ Use this before every design or conversion tool call. Present practical options 
 
 Returns the full style context after `fetch_style_design_context` or `fetch_style_conversion_context`.
 
-Always read this resource before generating or converting UI code. The tool response only gives the URI; it does not contain the full style context.
+Prefer read_style_context with the returned context_id starting at chunk_index 0; follow next_chunk until null, concatenate in order and verify the UTF-8 SHA-256 against content_sha256. Retain optional fonts metadata from the initial tool response. Delete temporary context with delete_style_context only after successful retrieval. The full resource URI is a fallback if chunk tools are unavailable.
 
 ---
 
@@ -66,7 +66,7 @@ The server can attempt interactive elicitation if `uiStyle` or `primaryColor` ar
 }
 ```
 
-Read `resource_uri` next.
+Read all context chunks as described above, or fall back to `resource_uri` if the chunk tools are unavailable.
 
 ---
 
