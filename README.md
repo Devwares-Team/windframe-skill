@@ -1,53 +1,121 @@
+<div align="center">
+
 # Windframe Agent Skills
 
-Agent skills for [Windframe](https://windframe.dev), the AI-powered web UI builder.
+Give your coding agent access to Windframe's curated UI design context so it
+can build polished, consistent interfaces in your existing frontend stack.
 
-## Skills
+[Windframe](https://windframe.dev) · [Windframe MCP](https://windframe.dev/mcp) · [Create an API key](https://app.windframe.dev/account?t=api-keys)
 
-| Skill | Description |
-| ----- | ----------- |
-| [windframe](./skills/windframe/) | Build, extend, and restyle web interfaces using live Windframe design context |
+</div>
 
-## Installation
+## Quick start
 
-Browse and install interactively:
-
-```bash
-npx skills add https://github.com/Devwares-Team/windframe-skill
-```
-
-Install Windframe directly:
+### 1. Install the skill
 
 ```bash
 npx skills add https://github.com/Devwares-Team/windframe-skill --skill windframe
 ```
 
-Reload skills or restart the agent after installation. If your agent does not discover the skill, point it at the installed `SKILL.md`.
+Choose your coding agent when prompted. Reload skills or restart the agent if
+needed. The repository includes the [Windframe skill](skills/windframe/SKILL.md),
+REST/CLI and MCP references, and local context CLI. It does not replace the
+agent's own code generation or modify your existing app automatically.
 
-## Requirements
+### 2. Choose how to connect
 
-Choose either access method:
-- [Windframe MCP](https://windframe.dev/mcp): OAuth sign-in, limited free pass or Pro access. Endpoint: https://mcp.windframe.dev/mcp.
-- REST/CLI: Windframe Pro with a key created in [API Keys](https://app.windframe.dev/account?t=api-keys), securely injected as WINDFRAME_API_KEY. See [key setup](skills/windframe/references/authentication.md). Never paste keys into chat or commit them.
+| Connection | Who can use it | What you need |
+| --- | --- | --- |
+| Windframe MCP | Verified Pro users and limited free-pass access | Native OAuth sign-in; no API key |
+| Windframe API / CLI | Verified Windframe Pro users | API key securely available as WINDFRAME_API_KEY |
 
-## Local CLI (Node.js 18+)
+**Option A: Native MCP.** Connect to https://mcp.windframe.dev/mcp in your MCP
+client and complete Windframe's OAuth sign-in. Use the installed skill to fetch
+live styles and themes, select the design direction, and retrieve the relevant
+design or conversion context. Native free access is limited; exhausted passes
+do not reset.
 
-The skill includes a dependency-free CLI for macOS, Linux and Windows. After installing the skill, run its script using Node, or install the CLI from a trusted local repository checkout with `npm install -g .`. No npm registry publication is implied.
+**Option B: Pro API key.** For an agent that can make HTTP requests or run a
+terminal CLI:
 
-```bash
-windframe-context styles
-windframe-context themes
-windframe-context design --style Linear --color blue --prompt "A pricing page"
-windframe-context convert --style Linear --color blue --prompt "Restyle the current dashboard"
-```
+1. Sign in at [Windframe → Account → API Keys](https://app.windframe.dev/account?t=api-keys).
+2. Enter a descriptive name (e.g. Codex agent), click **Create API Key**, then **Copy**.
+3. Keep the key somewhere secure and click **Done** to dismiss the one-time display.
+4. Set WINDFRAME_API_KEY in your agent's environment and restart or reload the
+   agent as needed. Never paste the key into a chat, command argument or project file.
 
-Only use example style/color combinations if the user selected them. For multiline prompts pass --prompt-stdin. The output is JSON; use context and fonts to generate UI in the project. Missing, invalid or restricted keys produce a safe error on stderr and a nonzero exit. MCP remains available without the CLI.
+![Illustrative API Keys flow showing the copied confirmation, with an intentionally invalid synthetic key](docs/images/api-keys-copy-example.png)
 
-## Usage
+*The example uses a synthetic fixture and an invalid placeholder key, not a real account credential.*
 
-In agents that expose skills as slash commands:
+Use [secure key setup instructions](skills/windframe/references/authentication.md)
+for Bash, PowerShell, secret managers and verifying environment inheritance.
+If the API Keys tab is unavailable, use native MCP or wait for the matching
+app/API release; do not invent a key or bypass account restrictions.
+
+### 3. Ask your agent to build or restyle UI
 
 ```text
-/windframe create a pricing page
-/windframe redesign this screen
+/windframe create a clean pricing page
+/windframe redesign this dashboard in our existing project
 ```
+
+The agent fetches available design styles and color themes, recommends a few
+directions, and uses your selection to retrieve live Windframe context.
+It applies the context to your actual framework and project conventions.
+
+## Terminal CLI
+
+If you have Node.js 18+, you can invoke the included CLI directly from the
+installed skill's directory:
+
+```bash
+node scripts/windframe-context.mjs styles
+node scripts/windframe-context.mjs themes
+```
+
+Or install it from a trusted local checkout:
+
+```bash
+git clone https://github.com/Devwares-Team/windframe-skill.git
+cd windframe-skill
+npm install -g .
+windframe-context styles
+windframe-context themes
+```
+
+No npm registry package is currently published by this repository. The CLI
+uses the same Pro API key from your environment. After selecting a valid style
+and theme from the live lists, use the separate design or conversion command:
+
+```bash
+windframe-context design --style Linear --color blue --prompt "A pricing page"
+windframe-context convert --style Linear --color blue --prompt "Restyle my dashboard"
+```
+
+For longer prompts, use `--prompt-stdin`. A successful command returns JSON
+with context and optional font metadata. Errors use stderr and nonzero exit
+without echoing keys. The CLI returns design guidance, not finished code; your
+agent uses the context to produce an implementation.
+
+## How this fits your workflow
+
+- Choose live UI styles and colors rather than hard-coding assumptions.
+- Request design context for new screens, or conversion context for existing UI.
+- Use your project framework, styling conventions and component architecture.
+- Preserve functionality when restyling; inspect responsive layouts and run project tests.
+- MCP clients retrieve large context in verified chunks; REST/CLI clients can save
+  a single JSON response locally and read it in manageable portions.
+
+## References
+
+- [Skill workflow](skills/windframe/SKILL.md)
+- [MCP tools and chunked context](skills/windframe/references/tools.md)
+- [REST API and CLI](skills/windframe/references/api.md)
+- [Secure key configuration](skills/windframe/references/authentication.md)
+- [Styles and themes](skills/windframe/references/styles.md)
+- [Troubleshooting and anti-patterns](skills/windframe/references/anti-patterns.md)
+
+## Development
+
+Run the isolated CLI fixture tests with `npm test`.

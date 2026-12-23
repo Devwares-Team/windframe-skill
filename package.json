@@ -4,7 +4,7 @@
   "private": true,
   "description": "Windframe coding agent skill and local context CLI",
   "bin": {"windframe-context": "skills/windframe/scripts/windframe-context.mjs"},
-  "files": ["skills", "README.md"],
+  "files": ["skills", "README.md", "docs/images"],
   "engines": {"node": ">=18"},
   "scripts": {"test": "node --test test/*.test.mjs"}
 }
